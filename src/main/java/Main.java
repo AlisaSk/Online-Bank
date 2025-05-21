@@ -18,14 +18,15 @@ public class Main {
         System.out.println("Choose action to perform:");
         System.out.println("insert, update, delete, inheritance, manytomany, transaction, bad_transaction");
 
+        System.out.println("-----------------------");
 //        Unable action
 
 //        String action = "insert";
 //        String action = "delete";
 //        String action = "update";
 //        String action = "inheritance";
-        String action = "manytomany";
-//        String action = "transaction";
+        //String action = "manytomany";
+        String action = "transaction";
 //        String action = "bad_transaction";
 
 
@@ -76,6 +77,8 @@ public class Main {
             default:
                 System.out.println("Unknown action.");
         }
+
+        System.out.println("-----------------------");
 
         em.close();
         emf.close();

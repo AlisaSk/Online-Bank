@@ -1,5 +1,6 @@
 package service;
 
+import entities.Client;
 import jakarta.persistence.EntityManager;
 
 import java.util.List;
@@ -13,17 +14,21 @@ public class ReportService {
     }
 
     public void printClientsWithLogin() {
-        List<Object[]> result = em.createQuery("""
-            SELECT c.userId, u.login, c.passportNumber
-            FROM Client c
-            JOIN User u ON c.userId = u.userId
-        """, Object[].class).getResultList();
+        List<Client> clients = em.createQuery("""
+        SELECT c FROM Client c
+    """, Client.class).getResultList();
 
         System.out.println("Clients with login:");
-        for (Object[] row : result) {
-            System.out.printf("ID (user): %s, Login (user): %s, Passport (client): %s%n", row[0], row[1], row[2]);
+        for (Client c : clients) {
+            System.out.printf(
+                    "ID (user): %s, Login (user): %s, Passport (client): %s%n",
+                    c.getUserId(),
+                    c.getLogin(),
+                    c.getPassportNumber()
+            );
         }
     }
+
 
     public void printEmployeesAndBranches() {
         List<Object[]> result = em.createQuery("""

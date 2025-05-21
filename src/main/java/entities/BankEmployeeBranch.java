@@ -28,7 +28,6 @@ public class BankEmployeeBranch implements Serializable {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private BankBranch branch;
 
-    // Конструкторы
     public BankEmployeeBranch() {}
 
     public BankEmployeeBranch(Integer userId, Integer branchId) {

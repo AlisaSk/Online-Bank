@@ -29,7 +29,6 @@ public class Message {
     @Column(name = "text", nullable = false, columnDefinition = "TEXT")
     private String text;
 
-    // Геттеры и сеттеры
 
     public Integer getMessageId() {
         return messageId;
